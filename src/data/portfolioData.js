@@ -19,10 +19,10 @@ export const person = {
     "Currently looking for exciting development opportunities where I can solve complex engineering challenges. If you're building next-gen systems or need a developer who bridges hardware simulation and modern web, let's talk!",
   ],
   focus: "Full-Stack Web & Simulation Runtimes",
-  experience: "3+ Years",
+  experience: "6+ Months",
   languages: "English, Hindi, Marathi",
   stats: {
-    years: "3+",
+    years: "6+",
     projects: "8+ Shipped",
     coffee: "4,820 Cups",
   },

@@ -26,10 +26,17 @@ const CONTEXT_MSGS = {
 
 export default function Assistant() {
   const { state, dispatch } = useOS();
-  const { openWindow } = useWindowManager();
+  const { openWindow, closeWindow } = useWindowManager();
   const [tourIdx, setTourIdx] = useState(-1);
   const [shown, setShown] = useState(false);
   const [msg, setMsg] = useState(null);
+
+  // Helper to close a window by its appId
+  const closeAppWindow = (appId) => {
+    if (!appId) return;
+    const targetWins = Object.values(state.windows).filter(w => w.appId === appId);
+    targetWins.forEach(w => closeWindow(w.id));
+  };
 
   // Welcome message after boot
   useEffect(() => {
@@ -50,7 +57,7 @@ export default function Assistant() {
     const win = state.windows[state.activeWindow];
     if (!win) return;
     const ctxMsg = CONTEXT_MSGS[win.appId];
-    if (ctxMsg && !msg?.tour) {
+    if (ctxMsg && !msg?.tour && tourIdx === -1) {
       setMsg({ text: ctxMsg, tour: false });
       const t = setTimeout(() => setMsg(null), 5000);
       return () => clearTimeout(t);
@@ -64,18 +71,26 @@ export default function Assistant() {
   };
 
   const nextTour = () => {
+    // Close the current window before advancing
+    const currentAppId = TOUR_STEPS[tourIdx]?.appId;
+    closeAppWindow(currentAppId);
+
     const next = tourIdx + 1;
     if (next < TOUR_STEPS.length) {
       setTourIdx(next);
       openWindow(TOUR_STEPS[next].appId);
     } else {
       setTourIdx(-1);
-      setMsg({ text: "That's the full tour! Now you're on your own. Good luck! 🚀", tour: false });
+      setMsg({ text: "That's the full tour! Now you're on your own. Feel free to explore any app! 🚀", tour: false });
       setTimeout(() => setMsg(null), 5000);
     }
   };
 
   const dismissTour = () => {
+    if (tourIdx >= 0) {
+      const currentAppId = TOUR_STEPS[tourIdx]?.appId;
+      closeAppWindow(currentAppId);
+    }
     setTourIdx(-1);
     setMsg(null);
   };

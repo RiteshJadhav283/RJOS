@@ -66,7 +66,7 @@ export default function AboutMe() {
         <div className="about-stats">
           <div className="about-stat">
             <div className="about-stat-val">{person.stats.years}</div>
-            <div className="about-stat-lbl">Years Experience</div>
+            <div className="about-stat-lbl">Months Experience</div>
           </div>
           <div className="about-stat">
             <div className="about-stat-val">{person.stats.projects}</div>
