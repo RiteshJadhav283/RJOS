@@ -97,9 +97,11 @@ import MediaPlayer  from '../Apps/MediaPlayer';
 import Notepad      from '../Apps/Notepad';
 import FileExplorer from '../Apps/FileExplorer';
 import Browser      from '../Apps/Browser';
+import Resume       from '../Apps/Resume';
 
 const APP_MAP = {
   mywork:       MyWork,
+  resume:       Resume,
   about:        AboutMe,
   experience:   Experience,
   skills:       Skills,

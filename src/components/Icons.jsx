@@ -165,9 +165,12 @@ export const Icons = {
   ),
   resume: (
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <polyline points="14 2 14 8 20 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M12 18v-6M9 15l3 3 3-3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M6 8V2H18V8" stroke="#475569" strokeWidth="1.5" fill="#f8fafc"/>
+      <rect x="2" y="8" width="20" height="10" rx="2" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5"/>
+      <rect x="5" y="13" width="14" height="9" rx="1" fill="#ffffff" stroke="#64748b" strokeWidth="1.2"/>
+      <circle cx="18.5" cy="11" r="1.2" fill="#10b981"/>
+      <line x1="7.5" y1="16" x2="16.5" y2="16" stroke="#2563eb" strokeWidth="1.2"/>
+      <line x1="7.5" y1="18.5" x2="14" y2="18.5" stroke="#94a3b8" strokeWidth="1.2"/>
     </svg>
   ),
   paint: (
@@ -212,6 +215,7 @@ export const Icons = {
 export function getAppIcon(appId) {
   const map = {
     mywork: Icons.folder,
+    resume: Icons.resume,
     about: Icons.user,
     experience: Icons.briefcase,
     skills: Icons.tools,

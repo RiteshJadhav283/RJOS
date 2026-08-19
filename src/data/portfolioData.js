@@ -11,7 +11,7 @@ export const person = {
   linkedin: "https://www.linkedin.com/in/ritesh-jadhav-019007319/",
   github: "https://github.com/RiteshJadhav283",
   twitter: "https://twitter.com/riteshjadhav",
-  resume: "#",
+  resume: "/Resume/Ritesh_Jadhav_Resume.pdf",
   available: true,
   bio: [
     "Hey! I'm Ritesh Jadhav — a passionate Full Stack Developer and Systems Enthusiast. I specialize in building complex, interactive web environments, browser emulators, and real-time network systems. From coding hardware simulator runtimes to compiling microchip instructions inside WebSockets, I love diving deep into low-level logic and visual frontends.",
@@ -462,6 +462,7 @@ export const notes = [
 export const desktopIcons = [
   { id: "fileexplorer", label: "My Computer", icon: "fileexplorer" },
   { id: "mywork", label: "My Work", icon: "folder" },
+  { id: "resume", label: "Resume.pdf", icon: "resume" },
   { id: "about", label: "About Me", icon: "user" },
   { id: "experience", label: "Experience", icon: "briefcase" },
   { id: "skills", label: "Skills", icon: "tools" },
@@ -477,6 +478,7 @@ export const desktopIcons = [
 export const startMenuItems = [
   { id: "fileexplorer", label: "My Computer", sub: "Browse files", icon: "fileexplorer" },
   { id: "mywork", label: "My Work", sub: "View Projects", icon: "folder" },
+  { id: "resume", label: "Resume.pdf", sub: "Print / View PDF", icon: "resume" },
   { id: "about", label: "About Me", sub: "Who I Am", icon: "user" },
   { id: "experience", label: "Experience", sub: "Work History", icon: "briefcase" },
   { id: "skills", label: "Skills", sub: "Tech Stack", icon: "tools" },

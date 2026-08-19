@@ -5,6 +5,7 @@ let windowCounter = 0;
 
 const DEFAULT_SIZES = {
   mywork:       { w: 1040, h: 680 },
+  resume:       { w: 940,  h: 700 },
   about:        { w: 900,  h: 640 },
   experience:   { w: 900,  h: 660 },
   skills:       { w: 920,  h: 640 },
@@ -22,6 +23,7 @@ const DEFAULT_SIZES = {
 
 const APP_TITLES = {
   mywork:       'My Work — Projects',
+  resume:       'RJOS Virtual Printer — Ritesh_Jadhav_Resume.pdf',
   about:        'About Me',
   experience:   'Experience',
   skills:       'Skills — Loaded Modules',
