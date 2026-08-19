@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { projects } from '../../data/portfolioData';
 import { Icons } from '../Icons';
+import { TechIcon } from './TechIcons';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { useOS } from '../../context/OSContext';
 
@@ -12,13 +13,73 @@ const PROJECT_COLORS = [
   'linear-gradient(135deg, #4a1a1a 0%, #aa3a3a 100%)',
 ];
 
-const TECH_ICONS = {
-  'React': '⚛️', 'React 19': '⚛️', 'TypeScript': '🔷', 'JavaScript': '🟨', 'HTML5': '🧱', 'CSS3': '🎨',
-  'TailwindCSS': '🌊', 'Vite': '⚡', 'WebSockets': '🔌', 'Socket.io': '⚡',
-  'ESP32': '🔲', 'C/C++': '⚙️', 'Python': '🐍', 'Node.js': '🟢', 'Express': '🚂',
-  'MongoDB': '🍃', 'PostgreSQL': '🐘', 'Google Sheets API': '📊', 'searchapi.io': '🔍',
-  'Generative AI APIs': '🤖', 'avr8js': '🎛️', 'Monaco Editor': '💻', 'Wokwi API': '☁️',
-  'Reinforcement Learning': '🧠', 'Vercel': '▲', 'Render': '🟣',
+// Clean Bootstrap/Tailwind Style SVG Icons
+const SvgIcons = {
+  eye: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+    </svg>
+  ),
+  external: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+    </svg>
+  ),
+  code: (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    </svg>
+  ),
+  user: (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </svg>
+  ),
+  star: (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </svg>
+  ),
+  tools: (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </svg>
+  ),
+  architecture: (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+    </svg>
+  ),
+  target: (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+    </svg>
+  ),
+  alert: (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d93025" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+  ),
+  lightbulb: (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#188038" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/>
+    </svg>
+  ),
+  zap: (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </svg>
+  ),
+  trophy: (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1 .45-1 1v1c0 .55.45 1 1 1h10c.55 0 1-.45 1-1v-1c0-.55-.45-1-1-1h-2c-.55 0-1-.45-1-1v-2.34"/><path d="M18 4H6v7a6 6 0 0 0 12 0V4z"/>
+    </svg>
+  ),
+  award: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+    </svg>
+  ),
 };
 
 export default function MyWork() {
@@ -52,7 +113,7 @@ export default function MyWork() {
         <div className="explorer-panel" style={{ marginTop: 12 }}>
           <div className="ep-header">Quick Links</div>
           <div className="ep-body">
-            <div className="mws-item" onClick={() => window.open('https://github.com/riteshjadhav', '_blank')}>
+            <div className="mws-item" onClick={() => window.open('https://github.com/RiteshJadhav283', '_blank')}>
               <div style={{ width: 14, height: 14 }}>{Icons.github}</div>
               GitHub Profile
             </div>
@@ -81,7 +142,6 @@ export default function MyWork() {
 }
 
 function ProjectCard({ project, colorIdx, onOpen }) {
-  const { state } = useOS();
   const { openWindow } = useWindowManager();
 
   const handleLaunchDemo = (e) => {
@@ -107,7 +167,9 @@ function ProjectCard({ project, colorIdx, onOpen }) {
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         ) : (
-          <span style={{ fontSize: 54 }}>{project.emoji}</span>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+            <TechIcon name={project.shortName} className="tech-svg-icon" />
+          </div>
         )}
       </div>
 
@@ -124,14 +186,17 @@ function ProjectCard({ project, colorIdx, onOpen }) {
         </div>
         <div className="pc-actions">
           <button className="pc-btn primary" onClick={(e) => { e.stopPropagation(); onOpen(); }}>
-            📖 View Details
+            <span className="btn-icon-svg">{SvgIcons.eye}</span>
+            View Details
           </button>
           {project.demo && project.demo !== '#' ? (
             <button className="pc-btn" onClick={handleLaunchDemo}>
-              🚀 Demo
+              <span className="btn-icon-svg">{SvgIcons.external}</span>
+              Live Demo
             </button>
           ) : (
             <a href={project.source} target="_blank" rel="noopener noreferrer" className="pc-btn" onClick={e => e.stopPropagation()}>
+              <span className="btn-icon-svg">{SvgIcons.code}</span>
               Code
             </a>
           )}
@@ -142,7 +207,6 @@ function ProjectCard({ project, colorIdx, onOpen }) {
 }
 
 function ProjectDetail({ project, onBack }) {
-  const { state } = useOS();
   const { openWindow } = useWindowManager();
 
   const handleLaunchDemo = () => {
@@ -181,8 +245,16 @@ function ProjectDetail({ project, onBack }) {
 
           <div className="proj-hero-body">
             <div className="proj-hero-badge-row">
-              <span className="proj-hero-role-badge">👤 {project.role}</span>
-              {project.featured && <span className="proj-hero-feat-badge">⭐ Featured Project</span>}
+              <span className="proj-hero-role-badge">
+                <span className="badge-icon-svg">{SvgIcons.user}</span>
+                {project.role}
+              </span>
+              {project.featured && (
+                <span className="proj-hero-feat-badge">
+                  <span className="badge-icon-svg">{SvgIcons.star}</span>
+                  Featured Project
+                </span>
+              )}
             </div>
             <h1 className="proj-hero-title">{project.name}</h1>
             <p className="proj-hero-tagline">{project.tagline}</p>
@@ -190,7 +262,8 @@ function ProjectDetail({ project, onBack }) {
             <div className="proj-hero-actions">
               {project.demo && project.demo !== '#' && (
                 <button className="btn-retro primary proj-btn-cta" onClick={handleLaunchDemo}>
-                  🚀 Launch Live Demo
+                  <span className="btn-icon-svg">{SvgIcons.external}</span>
+                  Launch Live Demo
                 </button>
               )}
               {project.source && project.source !== '#' && (
@@ -200,7 +273,8 @@ function ProjectDetail({ project, onBack }) {
                   rel="noopener noreferrer"
                   className="btn-retro proj-btn-cta"
                 >
-                  💻 View Source on GitHub
+                  <span className="btn-icon-svg">{SvgIcons.code}</span>
+                  View Source on GitHub
                 </a>
               )}
             </div>
@@ -211,7 +285,7 @@ function ProjectDetail({ project, onBack }) {
         {project.contributions && project.contributions.length > 0 && (
           <div className="proj-section">
             <div className="proj-sec-header">
-              <span className="proj-sec-icon">🛠️</span>
+              <span className="proj-sec-icon-box">{SvgIcons.tools}</span>
               <h2 className="proj-sec-title">What I Worked On & Built</h2>
             </div>
             <div className="proj-contributions-grid">
@@ -232,7 +306,7 @@ function ProjectDetail({ project, onBack }) {
         {/* ── SYSTEM OVERVIEW ── */}
         <div className="proj-section">
           <div className="proj-sec-header">
-            <span className="proj-sec-icon">📋</span>
+            <span className="proj-sec-icon-box">{SvgIcons.architecture}</span>
             <h2 className="proj-sec-title">System Overview & Architecture</h2>
           </div>
           <div className="proj-overview-box" style={{ borderLeftColor: project.color || 'var(--rj-blue)' }}>
@@ -244,14 +318,14 @@ function ProjectDetail({ project, onBack }) {
         {(project.problem || project.solution) && (
           <div className="proj-section">
             <div className="proj-sec-header">
-              <span className="proj-sec-icon">🎯</span>
+              <span className="proj-sec-icon-box">{SvgIcons.target}</span>
               <h2 className="proj-sec-title">The Challenge & The Solution</h2>
             </div>
             <div className="proj-compare-grid">
               {project.problem && (
                 <div className="proj-compare-card problem">
                   <div className="proj-compare-card-hdr">
-                    <span style={{ fontSize: 16 }}>⚠️</span>
+                    <span className="badge-icon-svg">{SvgIcons.alert}</span>
                     <strong>The Problem</strong>
                   </div>
                   <p>{project.problem}</p>
@@ -260,7 +334,7 @@ function ProjectDetail({ project, onBack }) {
               {project.solution && (
                 <div className="proj-compare-card solution">
                   <div className="proj-compare-card-hdr">
-                    <span style={{ fontSize: 16 }}>💡</span>
+                    <span className="badge-icon-svg">{SvgIcons.lightbulb}</span>
                     <strong>The Solution</strong>
                   </div>
                   <p>{project.solution}</p>
@@ -274,7 +348,7 @@ function ProjectDetail({ project, onBack }) {
         {project.features && project.features.length > 0 && (
           <div className="proj-section">
             <div className="proj-sec-header">
-              <span className="proj-sec-icon">⚡</span>
+              <span className="proj-sec-icon-box">{SvgIcons.zap}</span>
               <h2 className="proj-sec-title">Core Features & Capabilities</h2>
             </div>
             <div className="proj-features-grid">
@@ -291,13 +365,13 @@ function ProjectDetail({ project, onBack }) {
         {/* ── TECH STACK ── */}
         <div className="proj-section">
           <div className="proj-sec-header">
-            <span className="proj-sec-icon">🔧</span>
+            <span className="proj-sec-icon-box">{SvgIcons.code}</span>
             <h2 className="proj-sec-title">Technologies & Frameworks</h2>
           </div>
           <div className="proj-tech-grid">
             {project.technologies.map(t => (
               <div key={t} className="proj-tech-chip">
-                <span className="proj-tech-icon">{TECH_ICONS[t] ?? '🔹'}</span>
+                <TechIcon name={t} className="tech-svg-icon-sm" />
                 <span className="proj-tech-name">{t}</span>
               </div>
             ))}
@@ -308,11 +382,11 @@ function ProjectDetail({ project, onBack }) {
         {project.results && (
           <div className="proj-section">
             <div className="proj-sec-header">
-              <span className="proj-sec-icon">🏆</span>
+              <span className="proj-sec-icon-box">{SvgIcons.trophy}</span>
               <h2 className="proj-sec-title">Outcome & Impact</h2>
             </div>
             <div className="proj-impact-box">
-              <span style={{ fontSize: 24 }}>✨</span>
+              <span className="proj-impact-icon">{SvgIcons.award}</span>
               <p className="proj-impact-text">{project.results}</p>
             </div>
           </div>
@@ -326,12 +400,14 @@ function ProjectDetail({ project, onBack }) {
           <div style={{ display: 'flex', gap: 8 }}>
             {project.source && project.source !== '#' && (
               <a href={project.source} target="_blank" rel="noopener noreferrer" className="btn-retro">
-                💻 Source Code
+                <span className="btn-icon-svg">{SvgIcons.code}</span>
+                Source Code
               </a>
             )}
             {project.demo && project.demo !== '#' && (
               <button className="btn-retro primary" onClick={handleLaunchDemo}>
-                🚀 Open Demo in Browser
+                <span className="btn-icon-svg">{SvgIcons.external}</span>
+                Open Demo in Browser
               </button>
             )}
           </div>

@@ -969,6 +969,47 @@ input, textarea,
   cursor: pointer;
 }
 
+/* ── SVG Icon Helpers ── */
+.btn-icon-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 5px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.badge-icon-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.proj-sec-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: #edf2f8;
+  color: var(--rj-blue);
+  flex-shrink: 0;
+}
+.tech-svg-icon-sm {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex-shrink: 0;
+}
+.proj-impact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 /* ── Section Structure ── */
 .proj-section {
   width: 100%;
@@ -978,14 +1019,10 @@ input, textarea,
 .proj-sec-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   border-bottom: 1px solid var(--rj-gray-light);
   padding-bottom: 8px;
   margin-bottom: 12px;
-}
-.proj-sec-icon {
-  font-size: 16px;
-  line-height: 1;
 }
 .proj-sec-title {
   font-size: 12px;
