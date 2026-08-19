@@ -1,45 +1,178 @@
 import { useState } from 'react';
 import { experience } from '../../data/portfolioData';
 
-export default function Experience() {
-  const [openId, setOpenId] = useState(null);
+const TECH_ICONS = {
+  'React': '⚛️', 'TypeScript': '🔷', 'Vite': '⚡', 'WebSockets': '🔌',
+  'ESP32': '🔲', 'C/C++': '⚙️', 'Python': '🐍', 'Node.js': '🟢',
+  'Java': '☕', 'Apache POI': '📄', 'OpenPyXL': '📊', 'SVG': '🎨',
+  'Unicode': '🌐', 'Algorithms': '🧮',
+};
 
-  const toggle = (id) => setOpenId(prev => prev === id ? null : id);
+/** Shows org logo image if `exp.logoImg` is set, otherwise falls back to the emoji */
+function OrgLogo({ exp }) {
+  const [imgErr, setImgErr] = useState(false);
+  if (exp.logoImg && !imgErr) {
+    return (
+      <img
+        src={exp.logoImg}
+        alt={exp.company}
+        className="xpexp-logo-img"
+        onError={() => setImgErr(true)}
+      />
+    );
+  }
+  return <span className="xpexp-logo-emoji">{exp.logo}</span>;
+}
+
+export default function Experience() {
+  const [activeId, setActiveId] = useState(experience[0]?.id ?? null);
+  const [animKey, setAnimKey]   = useState(0);
+
+  const active = experience.find(e => e.id === activeId) ?? experience[0];
+
+  const switchTo = (id) => {
+    if (id === activeId) return;
+    setActiveId(id);
+    setAnimKey(k => k + 1);
+  };
 
   return (
-    <div className="exp-body app-content selectable">
-      <div className="exp-log-header">SYSTEM LOG — Work Experience</div>
+    <div className="xpexp-root app-content">
 
-      <div className="exp-timeline">
-        {experience.map(exp => (
+      {/* ══ WINDOW IDENTITY HEADER ══ */}
+      <div className="xpexp-window-title">
+        <span className="xpexp-window-title-icon">💼</span>
+        <div className="xpexp-window-title-text">
+          <span className="xpexp-window-title-main">Work Experience</span>
+          <span className="xpexp-window-title-sub">
+            {experience.length} position{experience.length !== 1 ? 's' : ''}
+            &nbsp;·&nbsp;
+            {experience.some(e => e.current) ? '⬤ Currently employed' : 'All past'}
+          </span>
+        </div>
+        {/* Mini page-indicator dots */}
+        <div className="xpexp-title-dots">
+          {experience.map(e => (
+            <button
+              key={e.id}
+              className={`xpexp-title-dot${activeId === e.id ? ' xpexp-title-dot-active' : ''}`}
+              style={{ background: activeId === e.id ? e.color : undefined }}
+              onClick={() => switchTo(e.id)}
+              title={e.company}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* ══ TAB BAR ══ */}
+      <div className="xpexp-tabs">
+        <div className="xpexp-tabs-list">
+          {experience.map((exp) => (
+            <button
+              key={exp.id}
+              className={`xpexp-tab${activeId === exp.id ? ' xpexp-tab-active' : ''}`}
+              onClick={() => switchTo(exp.id)}
+              style={{ '--tab-color': exp.color }}
+            >
+              <span className="xpexp-tab-icon">{exp.logo}</span>
+              <span className="xpexp-tab-name">{exp.shortCompany ?? exp.company}</span>
+              {exp.current && <span className="xpexp-tab-dot" />}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* ══ MAIN CONTENT ══ */}
+      {active && (
+        <div key={animKey} className="xpexp-body">
+
+          {/* ── HERO CARD ── */}
           <div
-            key={exp.id}
-            className={`exp-entry${exp.current ? ' current' : ''}${openId === exp.id ? ' open' : ''}`}
-            onClick={() => toggle(exp.id)}
+            className="xpexp-hero"
+            style={{
+              '--hc': active.color ?? '#000080',
+              background: `linear-gradient(135deg, ${active.color ?? '#000080'}22 0%, ${active.color ?? '#000080'}08 60%, transparent 100%)`
+            }}
           >
-            <div className="exp-date">{exp.dates}</div>
-            <div className="exp-company">{exp.company}</div>
-            <div className="exp-role">{exp.role} · {exp.type} · {exp.location}</div>
+            {/* Right-edge colour strip */}
+            <div className="xpexp-hero-accent" style={{ background: active.color }} />
 
-            {openId !== exp.id && (
-              <div className="exp-expand-hint">▶ Click to expand</div>
-            )}
+            <div className="xpexp-hero-inner">
+              {/* Org logo — swap emoji for real image by adding `logoImg` to portfolioData */}
+              <div className="xpexp-logo-bubble" style={{ '--hc': active.color }}>
+                <OrgLogo exp={active} />
+              </div>
 
-            <div className="exp-detail">
-              <p>{exp.description}</p>
-              <strong style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: 1, color: 'var(--rj-blue)', display: 'block', marginBottom: 6 }}>
-                Key Achievements
-              </strong>
-              <ul>
-                {exp.achievements.map((a, i) => <li key={i}>{a}</li>)}
-              </ul>
-              <div className="exp-techs">
-                {exp.technologies.map(t => <span key={t} className="exp-tech">{t}</span>)}
+              <div className="xpexp-hero-text">
+                <div className="xpexp-company-name">{active.company}</div>
+                <div className="xpexp-role-name">{active.role}</div>
+                <div className="xpexp-hero-chips">
+                  <span className="xpexp-chip xpexp-chip-type">
+                    {active.type === 'Hybrid' ? '🏠' : '💻'} {active.type}
+                  </span>
+                  <span className="xpexp-chip">📍 {active.location}</span>
+                  <span className="xpexp-chip">🗓 {active.dates}</span>
+                  {active.current
+                    ? <span className="xpexp-chip xpexp-chip-live">⬤ Currently Here</span>
+                    : <span className="xpexp-chip xpexp-chip-done">✓ Completed</span>
+                  }
+                </div>
               </div>
             </div>
+
+            {/* Overview paragraph */}
+            <div className="xpexp-overview" style={{ borderColor: active.color }}>
+              {active.description}
+            </div>
           </div>
-        ))}
-      </div>
+
+          {/* ── KEY ACHIEVEMENTS ── */}
+          <div className="xpexp-section">
+            <div className="xpexp-section-hdr" style={{ '--hc': active.color }}>
+              <div className="xpexp-section-line" />
+              <span className="xpexp-section-label">KEY ACHIEVEMENTS</span>
+              <div className="xpexp-section-line" />
+            </div>
+
+            <div className="xpexp-achievements">
+              {active.achievements.map((a, i) => (
+                <div
+                  key={i}
+                  className="xpexp-achievement"
+                  style={{ '--hc': active.color, animationDelay: `${i * 0.06}s` }}
+                >
+                  <div className="xpexp-ach-num" style={{ background: active.color }}>
+                    {String(i + 1).padStart(2, '0')}
+                  </div>
+                  <div className="xpexp-ach-body">
+                    <div className="xpexp-ach-bar" style={{ background: active.color }} />
+                    <p className="xpexp-ach-text">{a}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── TECH STACK ── */}
+          <div className="xpexp-section xpexp-tech-section">
+            <div className="xpexp-section-hdr" style={{ '--hc': active.color }}>
+              <div className="xpexp-section-line" />
+              <span className="xpexp-section-label">TECH STACK</span>
+              <div className="xpexp-section-line" />
+            </div>
+
+            <div className="xpexp-tech-grid">
+              {active.technologies.map(t => (
+                <div key={t} className="xpexp-tech-card" style={{ '--hc': active.color }}>
+                  <span className="xpexp-tech-icon">{TECH_ICONS[t] ?? '🔹'}</span>
+                  <span className="xpexp-tech-name">{t}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      )}
     </div>
   );
 }

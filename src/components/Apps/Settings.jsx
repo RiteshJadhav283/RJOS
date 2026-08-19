@@ -58,6 +58,7 @@ export default function Settings() {
               <div className="theme-options">
                 {[
                   { id: 'retro', label: 'Retro', bg: '#C0C0C0', bar: '#000080' },
+                  { id: 'xp',    label: 'Windows XP', bg: '#3a6ea5', bar: '#245edb' },
                   { id: 'light', label: 'Light', bg: '#f0efe8', bar: '#0055b3' },
                   { id: 'dark',  label: 'Dark',  bg: '#1e1e2e', bar: '#4a4aaa' },
                 ].map(t => (

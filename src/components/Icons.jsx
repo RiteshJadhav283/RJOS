@@ -170,6 +170,42 @@ export const Icons = {
       <path d="M12 18v-6M9 15l3 3 3-3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   ),
+  paint: (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C13.66 22 15 20.66 15 19C15 18.24 14.71 17.55 14.24 17.03C14.09 16.86 14 16.64 14 16.4C14 15.9 14.4 15.5 14.9 15.5H16C19.31 15.5 22 12.81 22 9.5C22 5.36 17.52 2 12 2ZM5.5 12C4.67 12 4 11.33 4 10.5C4 9.67 4.67 9 5.5 9C6.33 9 7 9.67 7 10.5C7 11.33 6.33 12 5.5 12ZM8.5 7C7.67 7 7 6.33 7 5.5C7 4.67 7.67 4 8.5 4C9.33 4 10 4.67 10 5.5C10 6.33 9.33 7 8.5 7ZM14.5 7C13.67 7 13 6.33 13 5.5C13 4.67 13.67 4 14.5 4C15.33 4 16 4.67 16 5.5C16 6.33 15.33 7 14.5 7ZM17.5 12C16.67 12 16 11.33 16 10.5C16 9.67 16.67 9 17.5 9C18.33 9 19 9.67 19 10.5C19 11.33 18.33 12 17.5 12Z" fill="#ff7f50" stroke="#d2691e" strokeWidth="1.5"/>
+    </svg>
+  ),
+  minesweeper: (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="6" fill="#444" stroke="#000" strokeWidth="1.5"/>
+      <path d="M12 2V6M12 18V22M2 12H6M18 12H22M5 5L8 8M16 16L19 19M5 19L8 16M16 8L19 5" stroke="#000" strokeWidth="2" strokeLinecap="round"/>
+      <circle cx="11" cy="11" r="1.5" fill="#fff"/>
+    </svg>
+  ),
+  mediaplayer: (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="5" width="20" height="14" rx="1" fill="#4682b4" stroke="#2a52be" strokeWidth="1.5"/>
+      <circle cx="7" cy="12" r="3" fill="#add8e6" stroke="#2a52be" strokeWidth="1"/>
+      <circle cx="17" cy="12" r="3" fill="#add8e6" stroke="#2a52be" strokeWidth="1"/>
+      <rect x="5" y="7" width="14" height="2" fill="#2a52be"/>
+    </svg>
+  ),
+  notepad: (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="3" width="16" height="18" rx="1" fill="#fdfdca" stroke="#B8A000" strokeWidth="1.5"/>
+      <line x1="8" y1="7" x2="16" y2="7" stroke="#b8a000" strokeWidth="1.5"/>
+      <line x1="8" y1="11" x2="16" y2="11" stroke="#b8a000" strokeWidth="1.5"/>
+      <line x1="8" y1="15" x2="13" y2="15" stroke="#b8a000" strokeWidth="1.5"/>
+    </svg>
+  ),
+  fileexplorer: (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="3" width="20" height="13" rx="1" fill="#c0c0c0" stroke="#808080" strokeWidth="1.5"/>
+      <rect x="4" y="5" width="16" height="9" fill="#000080"/>
+      <path d="M7 16L5 20H19L17 16" fill="#808080" stroke="#808080" strokeWidth="1.5"/>
+      <rect x="9" y="20" width="6" height="1.5" fill="#404040"/>
+    </svg>
+  ),
 };
 
 // Helper to get icon by app id
@@ -184,6 +220,11 @@ export function getAppIcon(appId) {
     terminal: Icons.terminal,
     trash: Icons.trash,
     settings: Icons.settings,
+    paint: Icons.paint,
+    minesweeper: Icons.minesweeper,
+    mediaplayer: Icons.mediaplayer,
+    notepad: Icons.notepad,
+    fileexplorer: Icons.fileexplorer,
   };
   return map[appId] || Icons.folder;
 }

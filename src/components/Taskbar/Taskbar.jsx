@@ -3,6 +3,7 @@ import { useOS } from '../../context/OSContext';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { Icons, getAppIcon } from '../Icons';
 import { person, startMenuItems } from '../../data/portfolioData';
+import { playSound } from '../../utils/sound';
 
 function Clock() {
   const [time, setTime] = useState(new Date());
@@ -27,11 +28,13 @@ export default function Taskbar() {
   const toggleStart = (e) => {
     e.stopPropagation();
     dispatch({ type: 'TOGGLE_START_MENU' });
+    playSound('click', state.sound);
   };
 
   const handleTaskbarBtnClick = (winId) => {
     const win = state.windows[winId];
     if (!win) return;
+    playSound('click', state.sound);
     if (win.minimized) {
       restoreWindow(winId);
     } else if (state.activeWindow === winId) {
@@ -114,20 +117,23 @@ export default function Taskbar() {
 }
 
 function StartMenu({ onClose }) {
-  const { dispatch } = useOS();
+  const { state, dispatch } = useOS();
   const { openWindow } = useWindowManager();
 
   const handleOpen = (appId) => {
+    playSound('click', state.sound);
     openWindow(appId);
     onClose();
   };
 
   const handleShutdown = () => {
+    playSound('shutdown', state.sound);
     dispatch({ type: 'SHUTDOWN' });
     onClose();
   };
 
   const handleRestart = () => {
+    playSound('boot', state.sound);
     dispatch({ type: 'RESTART' });
     onClose();
   };

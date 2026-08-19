@@ -22,32 +22,7 @@ const CONTEXT_MSGS = {
   notes:      "These are my dev thoughts. Enter at your own risk. 📖",
 };
 
-// SVG CLIP mascot
-function ClipSvg() {
-  return (
-    <svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" style={{ width: 72, height: 90 }}>
-      {/* Body — paperclip shape */}
-      <path
-        d="M30 15 C30 8 50 8 50 15 L50 65 C50 80 25 80 25 65 L25 25 C25 18 55 18 55 25 L55 60 C55 68 30 68 30 60 L30 20"
-        fill="none" stroke="#b0b8c8" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"
-      />
-      <path
-        d="M30 15 C30 8 50 8 50 15 L50 65 C50 80 25 80 25 65 L25 25 C25 18 55 18 55 25 L55 60 C55 68 30 68 30 60 L30 20"
-        fill="none" stroke="#d8e0f0" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
-      />
-      {/* Face */}
-      <circle cx="40" cy="78" r="12" fill="#fff" stroke="#b0b8c8" strokeWidth="2"/>
-      {/* Eyes */}
-      <circle cx="36" cy="76" r="2.5" fill="#333"/>
-      <circle cx="44" cy="76" r="2.5" fill="#333"/>
-      {/* Eye shine */}
-      <circle cx="37" cy="75" r="0.8" fill="#fff"/>
-      <circle cx="45" cy="75" r="0.8" fill="#fff"/>
-      {/* Smile */}
-      <path d="M35 81 Q40 85 45 81" fill="none" stroke="#333" strokeWidth="1.5" strokeLinecap="round"/>
-    </svg>
-  );
-}
+
 
 export default function Assistant() {
   const { state, dispatch } = useOS();
@@ -157,7 +132,11 @@ export default function Assistant() {
         aria-label="CLIP assistant"
         onKeyDown={e => e.key === 'Enter' && setMsg({ text: "Try the Terminal — type 'sudo hire-me' for a surprise! 😄", tour: false })}
       >
-        <ClipSvg />
+        <img
+          src="/paperclip/paperclip.gif"
+          alt="CLIP Assistant"
+          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+        />
       </div>
     </div>
   );

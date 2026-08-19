@@ -13,16 +13,19 @@ const initialState = {
 
   // Desktop
   selectedIcon: null,
+  selectedIcons: [],
 
   // UI
   startMenuOpen: false,
   contextMenu: null,     // { x, y, items }
+  snapPreview: null,     // { x, y, w, h }
 
   // Settings
-  theme: 'retro',        // 'retro' | 'light' | 'dark'
-  sound: false,
+  theme: 'xp',        // 'xp' | 'retro' | 'light' | 'dark'
+  sound: true,
   animations: true,
   assistantVisible: true,
+  crtFilter: false,
 
   // Assistant
   assistantMessage: null,
@@ -47,19 +50,27 @@ function osReducer(state, action) {
 
     // Windows
     case 'OPEN_WINDOW': {
-      const { id, appId, title, x, y, w, h } = action;
+      const { id, appId, title, x, y, w, h, params } = action;
       const zIndex = (state.windowOrder.length + 1) * 10 + 100;
       return {
         ...state,
         windows: {
           ...state.windows,
-          [id]: { id, appId, title, x, y, w, h, minimized: false, maximized: false, zIndex },
+          [id]: { id, appId, title, x, y, w, h, minimized: false, maximized: false, zIndex, params },
         },
         windowOrder: [...state.windowOrder.filter(wid => wid !== id), id],
         activeWindow: id,
         startMenuOpen: false,
       };
     }
+    case 'UPDATE_WINDOW_PARAMS':
+      return {
+        ...state,
+        windows: {
+          ...state.windows,
+          [action.id]: { ...state.windows[action.id], params: action.params },
+        },
+      };
     case 'CLOSE_WINDOW': {
       const { [action.id]: _removed, ...rest } = state.windows;
       const newOrder = state.windowOrder.filter(id => id !== action.id);
@@ -115,9 +126,11 @@ function osReducer(state, action) {
 
     // Desktop
     case 'SELECT_ICON':
-      return { ...state, selectedIcon: action.id };
+      return { ...state, selectedIcon: action.id, selectedIcons: [action.id] };
+    case 'SELECT_MULTIPLE_ICONS':
+      return { ...state, selectedIcons: action.ids, selectedIcon: action.ids[0] || null };
     case 'DESELECT_ICON':
-      return { ...state, selectedIcon: null };
+      return { ...state, selectedIcon: null, selectedIcons: [] };
 
     // UI
     case 'TOGGLE_START_MENU':
@@ -128,6 +141,10 @@ function osReducer(state, action) {
       return { ...state, contextMenu: action.menu };
     case 'CLOSE_CONTEXT_MENU':
       return { ...state, contextMenu: null };
+    case 'SET_SNAP_PREVIEW':
+      return { ...state, snapPreview: action.preview };
+    case 'CLEAR_SNAP_PREVIEW':
+      return { ...state, snapPreview: null };
 
     // Settings
     case 'SET_THEME':
@@ -138,6 +155,8 @@ function osReducer(state, action) {
       return { ...state, animations: !state.animations };
     case 'TOGGLE_ASSISTANT':
       return { ...state, assistantVisible: !state.assistantVisible };
+    case 'TOGGLE_CRT':
+      return { ...state, crtFilter: !state.crtFilter };
 
     // Assistant
     case 'SET_ASSISTANT_MSG':
@@ -170,10 +189,11 @@ const OSContext = createContext(null);
 export function OSProvider({ children }) {
   const [state, dispatch] = useReducer(osReducer, {
     ...initialState,
-    theme: localStorage.getItem('rjos-theme') || 'retro',
-    sound: localStorage.getItem('rjos-sound') === 'true',
+    theme: localStorage.getItem('rjos-theme') || 'xp',
+    sound: localStorage.getItem('rjos-sound') !== 'false',
     animations: localStorage.getItem('rjos-animations') !== 'false',
     assistantVisible: localStorage.getItem('rjos-assistant') !== 'false',
+    crtFilter: localStorage.getItem('rjos-crt') === 'true',
   });
 
   // Persist settings
@@ -197,8 +217,13 @@ export function OSProvider({ children }) {
     dispatch({ type: 'TOGGLE_ASSISTANT' });
   }, [state.assistantVisible]);
 
+  const toggleCrt = useCallback(() => {
+    localStorage.setItem('rjos-crt', String(!state.crtFilter));
+    dispatch({ type: 'TOGGLE_CRT' });
+  }, [state.crtFilter]);
+
   return (
-    <OSContext.Provider value={{ state, dispatch, setTheme, toggleSound, toggleAnimations, toggleAssistant }}>
+    <OSContext.Provider value={{ state, dispatch, setTheme, toggleSound, toggleAnimations, toggleAssistant, toggleCrt }}>
       {children}
     </OSContext.Provider>
   );

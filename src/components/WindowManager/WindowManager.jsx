@@ -3,6 +3,7 @@ import { useOS } from '../../context/OSContext';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { useDrag, useResize } from '../../hooks/useDrag';
 import { Icons, getAppIcon } from '../Icons';
+import { playSound } from '../../utils/sound';
 
 // Individual draggable window wrapper
 function WindowChrome({ win }) {
@@ -16,7 +17,7 @@ function WindowChrome({ win }) {
   useResize(win.id, resizeRef, resizeWindow);
 
   const style = win.maximized
-    ? {}
+    ? { zIndex: win.zIndex }
     : {
         left: win.x,
         top: win.y,
@@ -38,7 +39,7 @@ function WindowChrome({ win }) {
         <div className="win-controls">
           <button
             className="win-btn minimize"
-            onClick={() => minimizeWindow(win.id)}
+            onClick={() => { minimizeWindow(win.id); playSound('click', state.sound); }}
             title="Minimize"
             aria-label="Minimize window"
           >
@@ -46,7 +47,7 @@ function WindowChrome({ win }) {
           </button>
           <button
             className="win-btn maximize"
-            onClick={() => maximizeWindow(win.id)}
+            onClick={() => { maximizeWindow(win.id); playSound('click', state.sound); }}
             title={win.maximized ? 'Restore' : 'Maximize'}
             aria-label={win.maximized ? 'Restore window' : 'Maximize window'}
           >
@@ -54,7 +55,7 @@ function WindowChrome({ win }) {
           </button>
           <button
             className="win-btn close"
-            onClick={() => closeWindow(win.id)}
+            onClick={() => { closeWindow(win.id); playSound('close', state.sound); }}
             title="Close"
             aria-label="Close window"
           >
@@ -66,7 +67,7 @@ function WindowChrome({ win }) {
       {/* Menu Bar */}
       <div className="win-menubar">
         {['File','View','Help'].map(m => (
-          <span key={m} className="win-menu-item">{m}</span>
+          <span key={m} className="win-menu-item" onClick={() => playSound('click', state.sound)}>{m}</span>
         ))}
       </div>
 
@@ -82,26 +83,36 @@ function WindowChrome({ win }) {
 }
 
 // Lazy load app components
-import MyWork    from '../Apps/MyWork';
-import AboutMe   from '../Apps/AboutMe';
-import Experience from '../Apps/Experience';
-import Skills    from '../Apps/Skills';
-import Contact   from '../Apps/Contact';
-import Terminal  from '../Apps/Terminal';
-import Settings  from '../Apps/Settings';
-import Notes     from '../Apps/Notes';
-import Trash     from '../Apps/Trash';
+import MyWork       from '../Apps/MyWork';
+import AboutMe      from '../Apps/AboutMe';
+import Experience   from '../Apps/Experience';
+import Skills       from '../Apps/Skills';
+import Contact      from '../Apps/Contact';
+import Terminal     from '../Apps/Terminal';
+import Settings     from '../Apps/Settings';
+import Notes        from '../Apps/Notes';
+import Trash        from '../Apps/Trash';
+import Paint        from '../Apps/Paint';
+import MediaPlayer  from '../Apps/MediaPlayer';
+import Notepad      from '../Apps/Notepad';
+import FileExplorer from '../Apps/FileExplorer';
+import Browser      from '../Apps/Browser';
 
 const APP_MAP = {
-  mywork:     MyWork,
-  about:      AboutMe,
-  experience: Experience,
-  skills:     Skills,
-  contact:    Contact,
-  terminal:   Terminal,
-  settings:   Settings,
-  notes:      Notes,
-  trash:      Trash,
+  mywork:       MyWork,
+  about:        AboutMe,
+  experience:   Experience,
+  skills:       Skills,
+  contact:      Contact,
+  terminal:     Terminal,
+  settings:     Settings,
+  notes:        Notes,
+  trash:        Trash,
+  paint:        Paint,
+  mediaplayer:  MediaPlayer,
+  notepad:      Notepad,
+  fileexplorer: FileExplorer,
+  browser:      Browser,
 };
 
 function AppContent({ appId, windowId }) {
@@ -120,6 +131,18 @@ export default function WindowManager() {
       {windows.map(win => (
         <WindowChrome key={win.id} win={win} />
       ))}
+
+      {state.snapPreview && (
+        <div
+          className="snap-preview-box"
+          style={{
+            left: state.snapPreview.x,
+            top: state.snapPreview.y,
+            width: state.snapPreview.w,
+            height: state.snapPreview.h,
+          }}
+        />
+      )}
     </div>
   );
 }

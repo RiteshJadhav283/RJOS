@@ -72,7 +72,7 @@ function OS() {
   }
 
   return (
-    <>
+    <div className={state.crtFilter ? 'crt-screen' : ''} style={{ width: '100%', height: '100%' }}>
       <GlobalHandlers />
 
       {/* Boot sequence */}
@@ -88,7 +88,9 @@ function OS() {
           <Notifications />
         </>
       )}
-    </>
+
+      {state.crtFilter && <div className="crt-overlay" />}
+    </div>
   );
 }
 
