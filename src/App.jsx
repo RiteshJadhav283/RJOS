@@ -6,6 +6,8 @@ import Taskbar from './components/Taskbar/Taskbar';
 import WindowManager from './components/WindowManager/WindowManager';
 import Assistant from './components/Assistant/Assistant';
 import Notifications from './components/Notifications/Notifications';
+import { useIsMobile } from './Mobile-Ui/useIsMobile';
+import MobileOS from './Mobile-Ui/MobileOS';
 import './styles/global.css';
 
 // Keyboard shortcuts + global click handler
@@ -59,7 +61,7 @@ function ShutdownScreen() {
   );
 }
 
-function OS() {
+function OS({ onSwitchToMobile }) {
   const { state } = useOS();
 
   // Apply theme to document
@@ -95,9 +97,16 @@ function OS() {
 }
 
 export default function App() {
+  const { isMobile, setViewMode } = useIsMobile();
+
   return (
     <OSProvider>
-      <OS />
+      {isMobile ? (
+        <MobileOS onSwitchToDesktop={() => setViewMode('desktop')} />
+      ) : (
+        <OS onSwitchToMobile={() => setViewMode('mobile')} />
+      )}
     </OSProvider>
   );
 }
+

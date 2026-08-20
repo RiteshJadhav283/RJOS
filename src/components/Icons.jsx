@@ -211,10 +211,10 @@ export const Icons = {
   ),
 };
 
-// Helper to get icon by app id
 export function getAppIcon(appId) {
   const map = {
     mywork: Icons.folder,
+    projects: Icons.folder,
     resume: Icons.resume,
     about: Icons.user,
     experience: Icons.briefcase,
@@ -226,6 +226,7 @@ export function getAppIcon(appId) {
     settings: Icons.settings,
     paint: Icons.paint,
     minesweeper: Icons.minesweeper,
+    playground: Icons.minesweeper,
     mediaplayer: Icons.mediaplayer,
     notepad: Icons.notepad,
     fileexplorer: Icons.fileexplorer,
