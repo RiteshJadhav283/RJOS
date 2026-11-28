@@ -73,11 +73,11 @@ export default function MobileHomeScreen({
             boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
           }}
         >
-          <div style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <img 
               src="/paperclip/paperclip.gif" 
               alt="Clippy" 
-              style={{ width: 28, height: 28, objectFit: 'contain' }} 
+              style={{ width: 44, height: 44, objectFit: 'contain', filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))' }} 
               onError={(e) => { e.target.style.display = 'none'; }}
             />
           </div>

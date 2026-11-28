@@ -819,10 +819,11 @@
 }
 
 .clippy-img {
-  width: 84px;
-  height: 84px;
+  width: 160px;
+  height: 160px;
+  max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
   animation: floatClippy 3s ease-in-out infinite alternate;
 }
 
