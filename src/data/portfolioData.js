@@ -30,6 +30,72 @@ export const person = {
 
 export const projects = [
   {
+    id: "shiftcare",
+    name: "ShiftCare — AI Clinical Handoff Assistant",
+    shortName: "ShiftCare",
+    tagline: "AI-assisted clinical handoff system with LangGraph, MCP servers, and deterministic safety guardrails",
+    description:
+      "ShiftCare helps hospital nurses prepare safe, accurate patient handoffs when changing shifts. It reads a patient's chart (labs, vitals, medications, pending orders, and progress notes) in parallel, drafts a clear summary using a local LLM or offline template, checks it with strict rule-based safety guardrails, and requires two-way nurse sign-off before finalizing.",
+    problem:
+      "During shift change, nurses have only a few minutes to pass critical patient details to the next nurse. Missing a critical lab result, allergy, or pending order can lead to serious clinical errors.",
+    solution:
+      "Built a LangGraph workflow backed by two read-only MCP servers (EHR and Notes) that extract labs, meds, and vitals in parallel, generate a draft via Ollama (llama3.2:3b) with automatic template fallback, and enforce deterministic safety guardrails before human-in-the-loop sign-off.",
+    role: "Creator & Full-Stack AI Engineer — LangGraph Workflow, MCP Servers, Guardrails & UI",
+    technologies: ["Python", "LangGraph", "MCP", "Ollama", "Streamlit", "Starlette", "SQLite", "FHIR R4"],
+    contributions: [
+      "Architected a parallel LangGraph workflow with two read-only MCP servers (EHR Patient JSON and Progress Notes) to extract labs, medications, and vitals concurrently.",
+      "Implemented deterministic safety guardrails that reject drafts with dropped critical lab alerts, numeric drift, fake citation IDs, medication dosing advice, or prompt-injection text.",
+      "Built two-way nurse sign-off (Outgoing RN and Incoming RN co-sign) with EHR snapshot freshness verification and a tamper-evident, hash-chained SQLite audit log.",
+      "Added searchable PDF and HL7 FHIR R4 Composition JSON export, alongside a Starlette REST API (/api/v1/*) and Docker deployment configuration."
+    ],
+    features: [
+      "Parallel chart reading via MCP servers and LangGraph",
+      "Deterministic safety guardrails with automatic verified-template fallback",
+      "Nurse badge login, acuity-sorted patient list, and two-way sign-off",
+      "Searchable PDF export, HL7 FHIR R4 export, and hash-chained audit log",
+    ],
+    results: "30/30 automated tests passing with deterministic safety verification and zero unverified AI handoffs.",
+    demo: "",
+    source: "https://github.com/RiteshJadhav283/LLM_RAG_AgenticAI_Major_Project",
+    thumb: "/Projects/ShiftCare.png",
+    color: "#0f766e",
+    emoji: "🩺",
+    featured: true,
+  },
+  {
+    id: "redhill-rag",
+    name: "Redhill · Grounded RAG Assistant",
+    shortName: "Redhill RAG",
+    tagline: "Local-first, version-aware RAG assistant with retrieval gating and traceable citations",
+    description:
+      "A local-first document question-answering application built with Python, ChromaDB, SentenceTransformers, Ollama, and FastAPI. It searches a dairy federation's by-laws, circulars, and payment workbook, distinguishes current rules from superseded guidance, and returns answers with traceable source references.",
+    problem:
+      "Secretaries across 140 village milk-collection societies need accurate answers about testing, payments, and loans spread across 27 documents where newer circulars supersede older policies.",
+    solution:
+      "Implemented a section-aware ingestion pipeline for PDFs and Excel workbooks, persistent ChromaDB cosine indexing with SentenceTransformers, rule-based temporal/directory query routing, a pre-generation retrieval gate, and citation verification with automatic retry.",
+    role: "Creator & AI Engineer — RAG Pipeline, Version Routing, Evaluation & FastAPI UI",
+    technologies: ["Python", "ChromaDB", "SentenceTransformers", "Ollama", "FastAPI", "PyPDF", "OpenPyXL"],
+    contributions: [
+      "Built multi-format ingestion for 27 corpus documents (79-page PDF by-laws, 25 operational circulars, and a 4-worksheet Excel payment schedule) with section-aware chunking.",
+      "Implemented version-aware retrieval routing (current, historical, and comparative) with metadata filtering and society-directory exclusion for general policy queries.",
+      "Engineered a pre-generation retrieval gate that refuses unsupported questions when evidence falls below threshold, plus post-generation citation checks with one-shot retry.",
+      "Created a 30-question evaluation harness testing retrieval accuracy, citation validity, refusal behavior, and versioned policy resolution across browser UI, JSON API, and CLI."
+    ],
+    features: [
+      "Multi-format PDF & Excel ingestion with deterministic chunk IDs",
+      "Version-aware retrieval distinguishing current vs. superseded circulars",
+      "Pre-generation evidence threshold gate and citation integrity checks",
+      "Inspectable results with similarity scores, source passages, and latency",
+    ],
+    results: "Evaluated across 30 labeled questions with traceable citations, refusal gating, and local-first execution.",
+    demo: "",
+    source: "https://github.com/RiteshJadhav283/LLM-RAG-Agentic-AI-Mini-Project",
+    thumb: "/Projects/RedhillRAG.png",
+    color: "#b45309",
+    emoji: "📚",
+    featured: true,
+  },
+  {
     id: "openhwstudio",
     name: "OpenHW Studio — Hardware Simulator",
     shortName: "OpenHW Studio",
