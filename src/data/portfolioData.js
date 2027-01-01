@@ -65,7 +65,7 @@ export const projects = [
       "SHA-256 verified S3 object version recovery and Slack/Jira incident case integrations",
     ],
     results: "End-to-end S3 threat detection, scoped IAM containment, and SHA-256 verified recovery with zero data loss.",
-    demo: "https://cyber-guard-khaki-three.vercel.app/",
+    demo: "",
     source: "https://github.com/RiteshJadhav283/CyberGuard",
     thumb: "/Projects/AEGIS.jpg",
     color: "#0f766e",
