@@ -30,6 +30,49 @@ export const person = {
 
 export const projects = [
   {
+    id: "aegis",
+    name: "AEGIS — AWS S3 Threat Detection & Containment",
+    shortName: "AEGIS",
+    tagline: "A lightweight AWS S3 SIEM/SOAR prototype that ingests CloudTrail data events via EventBridge and SQS, runs UEBA-style behavioral correlation with canary probes, and automates reversible IAM containment and SHA-256 verified file recovery.",
+    description:
+      "AEGIS (CyberGuard) is an end-to-end cloud security and incident response prototype built to detect and contain suspicious activity on Amazon S3 buckets in near real-time. Instead of relying on static alerts or manual intervention, AEGIS implements a crash-safe, event-driven security pipeline across ingestion, UEBA-style behavioral correlation, and automated SOAR containment.",
+    problem:
+      "Static S3 alerts and manual incident response are too slow to contain suspicious bucket activity, and naive log consumers risk dropping CloudTrail events on worker crashes.",
+    solution:
+      "Built a crash-safe EventBridge-to-SQS pipeline with a durable Python worker using persist-before-acknowledge, rolling 5-minute UEBA-style actor correlation with decoy canary probes, and human-approved, reversible IAM/STS containment with SHA-256 verified object recovery.",
+    role: "Cybersecurity • Cloud Security • Backend Systems (SIEM / SOAR)",
+    technologies: [
+      "Python",
+      "PostgreSQL",
+      "Docker",
+      "Node.js",
+      "AWS CloudTrail",
+      "Amazon EventBridge",
+      "Amazon SQS",
+      "Amazon S3",
+      "AWS IAM / STS",
+      "Slack & Jira Webhooks",
+    ],
+    contributions: [
+      "Built a lightweight SIEM/SOAR prototype ingesting AWS CloudTrail S3 data events via EventBridge and SQS into a durable Python/PostgreSQL worker using a persist-before-acknowledge pipeline.",
+      "Implemented UEBA-style 5-minute actor correlation windows, canary probes, and explainable risk scoring linking incidents to exact IAM roles, STS sessions, and CloudTrail event IDs.",
+      "Automated human-approved, reversible IAM/STS containment with test/control role verification, SHA-256 verified file recovery, and Slack/Jira alert integrations.",
+    ],
+    features: [
+      "Crash-safe CloudTrail → EventBridge → SQS ingestion with persist-before-acknowledge (PostgreSQL / SQLite) and deterministic Replay mode",
+      "UEBA-style rolling 5-minute actor correlation windows grouped by IAM role and STS session, plus decoy canary probes",
+      "Human-approved, reversible IAM/STS access restrictions with test/control role probe verification",
+      "SHA-256 verified S3 object version recovery and Slack/Jira incident case integrations",
+    ],
+    results: "End-to-end S3 threat detection, scoped IAM containment, and SHA-256 verified recovery with zero data loss.",
+    demo: "https://cyber-guard-khaki-three.vercel.app/",
+    source: "https://github.com/RiteshJadhav283/CyberGuard",
+    thumb: "/Projects/AEGIS.jpg",
+    color: "#0f766e",
+    emoji: "🛡️",
+    featured: true,
+  },
+  {
     id: "shiftcare",
     name: "ShiftCare — AI Clinical Handoff Assistant",
     shortName: "ShiftCare",
